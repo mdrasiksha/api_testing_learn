@@ -1,157 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.3.2 (Python 3.12.9 on win32)" generated="2026-06-11T17:08:54.200334" rpa="false" schemaversion="5">
-<suite id="s1" name="Json Validation" source="C:\Users\mohamedrasik.ibrahim\banking-api-framework\tests\json_validation.robot">
-<test id="s1-t1" name="Validate User JSON Response" line="6">
-<kw name="GET" owner="RequestsLibrary">
-<msg time="2026-06-11T17:08:55.668258" level="INFO">GET Request : url=https://jsonplaceholder.typicode.com/users/1 
- path_url=/users/1 
+<robot generator="Robot 7.3.2 (Python 3.12.9 on win32)" generated="2026-06-11T18:25:40.643105" rpa="false" schemaversion="5">
+<suite id="s1" name="Get Account" source="C:\Users\mohamedrasik.ibrahim\banking-api-framework\tests\get_account.robot">
+<test id="s1-t1" name="Verify Banking Site Reachable" line="5">
+<kw name="Create Banking Session" owner="common_keywords">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-06-11T18:25:40.980545" level="INFO">Creating Session using : alias=banking, url=https://parabank.parasoft.com/parabank/services/bank, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>banking</arg>
+<arg>https://parabank.parasoft.com/parabank/services/bank</arg>
+<arg>verify=${False}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-06-11T18:25:40.979528" elapsed="0.001017"/>
+</kw>
+<status status="PASS" start="2026-06-11T18:25:40.978409" elapsed="0.006390"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-06-11T18:25:41.951535" level="INFO">GET Request : url=https://parabank.parasoft.com/parabank/services/bank/parabank/services/bank/accounts/13344 
+ path_url=/parabank/services/bank/parabank/services/bank/accounts/13344 
  headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
  body=None 
  </msg>
-<msg time="2026-06-11T17:08:55.668258" level="INFO">GET Response : url=https://jsonplaceholder.typicode.com/users/1 
- status=200, reason=OK 
- headers={'Date': 'Thu, 11 Jun 2026 11:38:55 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Credentials': 'true', 'Cache-Control': 'max-age=43200', 'Etag': 'W/"1fd-+2Y3G3w049iSZtw5t1mzSnunngE"', 'Expires': '-1', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Pragma': 'no-cache', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=gnoggoj5BgJnEjxQI%2FnRui7bc5asT1uj%2BiSPXkVDRjQ%3D\\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\\u0026ts=1780393052"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=gnoggoj5BgJnEjxQI%2FnRui7bc5asT1uj%2BiSPXkVDRjQ%3D&amp;sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&amp;ts=1780393052"', 'Server': 'cloudflare', 'Vary': 'Origin, Accept-Encoding', 'Via': '2.0 heroku-router', 'X-Content-Type-Options': 'nosniff', 'X-Powered-By': 'Express', 'X-Ratelimit-Limit': '1000', 'X-Ratelimit-Remaining': '891', 'X-Ratelimit-Reset': '1780393065', 'Age': '5169', 'Cf-Cache-Status': 'HIT', 'Content-Encoding': 'gzip', 'CF-RAY': 'a0a055119b4c4981-MAA', 'alt-svc': 'h3=":443"; ma=86400'} 
- body={
-  "id": 1,
-  "name": "Leanne Graham",
-  "username": "Bret",
-  "email": "Sincere@april.biz",
-  "address": {
-    "street": "Kulas Light",
-    "suite": "Apt. 556",
-    "city": "Gwenborough",
-    "zipcode": "92998-3874",
-    "geo": {
-      "lat": "-37.3159",
-      "lng": "81.1496"
-    }
-  },
-  "phone": "1-770-736-8031 x56442",
-  "website": "hildegard.org",
-  "company": {
-    "name": "Romaguera-Crona",
-    "catchPhrase": "Multi-layered client-server neural-net",
-    "bs": "harness real-time e-markets"
-  }
-} 
+<msg time="2026-06-11T18:25:41.951535" level="INFO">GET Response : url=https://parabank.parasoft.com/parabank/services/bank/parabank/services/bank/accounts/13344 
+ status=404, reason=Not Found 
+ headers={'Date': 'Thu, 11 Jun 2026 12:55:41 GMT', 'Content-Length': '0', 'Connection': 'keep-alive', 'Server': 'cloudflare', 'allow': 'POST,GET,OPTIONS,HEAD', 'cf-cache-status': 'DYNAMIC', 'X-Content-Type-Options': 'nosniff', 'CF-RAY': 'a0a0c5833b6b0803-MAA'} 
+ body=None 
  </msg>
-<msg time="2026-06-11T17:08:55.669258" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<msg time="2026-06-11T18:25:41.951535" level="INFO">C:\Users\mohamedrasik.ibrahim\AppData\Local\Programs\Python\Python312\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'parabank.parasoft.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-06-11T18:25:41.952533" level="FAIL">HTTPError: 404 Client Error: Not Found for url: https://parabank.parasoft.com/parabank/services/bank/parabank/services/bank/accounts/13344</msg>
 <var>${response}</var>
-<arg>https://jsonplaceholder.typicode.com/users/1</arg>
-<doc>Sends a GET request.</doc>
-<status status="PASS" start="2026-06-11T17:08:54.349124" elapsed="1.320134"/>
+<arg>banking</arg>
+<arg>/parabank/services/bank/accounts/13344</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2026-06-11T18:25:40.985802" elapsed="0.970873">HTTPError: 404 Client Error: Not Found for url: https://parabank.parasoft.com/parabank/services/bank/parabank/services/bank/accounts/13344</status>
 </kw>
-<kw name="Should Be Equal As Integers" owner="BuiltIn">
-<msg time="2026-06-11T17:08:55.671249" level="INFO">Argument types are:
-&lt;class 'int'&gt;
-&lt;class 'str'&gt;</msg>
+<kw name="Log To Console" owner="BuiltIn">
 <arg>${response.status_code}</arg>
-<arg>200</arg>
-<doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="PASS" start="2026-06-11T17:08:55.670252" elapsed="0.000997"/>
-</kw>
-<kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-06-11T17:08:55.672809" level="INFO">${json} = {'id': 1, 'name': 'Leanne Graham', 'username': 'Bret', 'email': 'Sincere@april.biz', 'address': {'street': 'Kulas Light', 'suite': 'Apt. 556', 'city': 'Gwenborough', 'zipcode': '92998-3874', 'geo': {'...</msg>
-<var>${json}</var>
-<arg>${response.json()}</arg>
-<doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-06-11T17:08:55.671776" elapsed="0.001033"/>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2026-06-11T18:25:41.961224" elapsed="0.000000"/>
 </kw>
 <kw name="Log To Console" owner="BuiltIn">
-<arg>${json}</arg>
+<arg>${response.text}</arg>
 <doc>Logs the given message to the console.</doc>
-<status status="PASS" start="2026-06-11T17:08:55.672809" elapsed="0.000995"/>
+<status status="NOT RUN" start="2026-06-11T18:25:41.962220" elapsed="0.000000"/>
 </kw>
-<kw name="Dictionary Should Contain Key" owner="Collections">
-<arg>${json}</arg>
-<arg>name</arg>
-<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
-<status status="PASS" start="2026-06-11T17:08:55.674796" elapsed="0.000000"/>
-</kw>
-<kw name="Dictionary Should Contain Key" owner="Collections">
-<arg>${json}</arg>
-<arg>email</arg>
-<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
-<status status="PASS" start="2026-06-11T17:08:55.675804" elapsed="0.000000"/>
-</kw>
-<kw name="Dictionary Should Contain Key" owner="Collections">
-<arg>${json}</arg>
-<arg>username</arg>
-<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
-<status status="PASS" start="2026-06-11T17:08:55.675804" elapsed="0.000992"/>
-</kw>
-<kw name="Get From Dictionary" owner="Collections">
-<msg time="2026-06-11T17:08:55.677844" level="INFO">${id} = 1</msg>
-<var>${id}</var>
-<arg>${json}</arg>
-<arg>id</arg>
-<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
-<status status="PASS" start="2026-06-11T17:08:55.676796" elapsed="0.001048"/>
-</kw>
-<kw name="Get From Dictionary" owner="Collections">
-<msg time="2026-06-11T17:08:55.677844" level="INFO">${name} = Leanne Graham</msg>
-<var>${name}</var>
-<arg>${json}</arg>
-<arg>name</arg>
-<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
-<status status="PASS" start="2026-06-11T17:08:55.677844" elapsed="0.000954"/>
-</kw>
-<kw name="Get From Dictionary" owner="Collections">
-<msg time="2026-06-11T17:08:55.679795" level="INFO">${email} = Sincere@april.biz</msg>
-<var>${email}</var>
-<arg>${json}</arg>
-<arg>email</arg>
-<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
-<status status="PASS" start="2026-06-11T17:08:55.679795" elapsed="0.000000"/>
-</kw>
-<kw name="Log To Console" owner="BuiltIn">
-<arg>ID=${id}</arg>
-<doc>Logs the given message to the console.</doc>
-<status status="PASS" start="2026-06-11T17:08:55.680798" elapsed="0.000996"/>
-</kw>
-<kw name="Log To Console" owner="BuiltIn">
-<arg>Name=${name}</arg>
-<doc>Logs the given message to the console.</doc>
-<status status="PASS" start="2026-06-11T17:08:55.682795" elapsed="0.000000"/>
-</kw>
-<kw name="Log To Console" owner="BuiltIn">
-<arg>Email=${email}</arg>
-<doc>Logs the given message to the console.</doc>
-<status status="PASS" start="2026-06-11T17:08:55.682795" elapsed="0.001504"/>
-</kw>
-<kw name="Should Be Equal As Integers" owner="BuiltIn">
-<msg time="2026-06-11T17:08:55.685316" level="INFO">Argument types are:
-&lt;class 'int'&gt;
-&lt;class 'str'&gt;</msg>
-<arg>${id}</arg>
-<arg>1</arg>
-<doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="PASS" start="2026-06-11T17:08:55.684299" elapsed="0.001017"/>
-</kw>
-<kw name="Should Be Equal" owner="BuiltIn">
-<arg>${name}</arg>
-<arg>Leanne Graham</arg>
-<doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-06-11T17:08:55.685316" elapsed="0.000000"/>
-</kw>
-<kw name="Should Contain" owner="BuiltIn">
-<arg>${email}</arg>
-<arg>@</arg>
-<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
-<status status="PASS" start="2026-06-11T17:08:55.686313" elapsed="0.000000"/>
-</kw>
-<status status="PASS" start="2026-06-11T17:08:54.348197" elapsed="1.338116"/>
+<status status="FAIL" start="2026-06-11T18:25:40.976408" elapsed="0.986814">HTTPError: 404 Client Error: Not Found for url: https://parabank.parasoft.com/parabank/services/bank/parabank/services/bank/accounts/13344</status>
 </test>
-<status status="PASS" start="2026-06-11T17:08:54.204557" elapsed="1.484157"/>
+<status status="FAIL" start="2026-06-11T18:25:40.807799" elapsed="1.160418"/>
 </suite>
 <statistics>
 <total>
-<stat pass="1" fail="0" skip="0">All Tests</stat>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
 </total>
 <tag>
 </tag>
 <suite>
-<stat name="Json Validation" id="s1" pass="1" fail="0" skip="0">Json Validation</stat>
+<stat name="Get Account" id="s1" pass="0" fail="1" skip="0">Get Account</stat>
 </suite>
 </statistics>
 <errors>
